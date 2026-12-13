@@ -1,6 +1,9 @@
 import axios from "axios";
 
-const API = "http://localhost:5000/api/customer-orders";
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+const API = `${API_BASE_URL}/api/customer-orders`;
 
 export async function getMyOrders() {
   const token = localStorage.getItem("glowmatch-customer-token");
